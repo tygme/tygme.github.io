@@ -944,6 +944,173 @@ h3 { letter-spacing: 0; }
 
 /* v85: trademark notice in the footer bar */
 .fbar .ftm { flex-basis: 100%; font-size: 0.72rem; color: #6f6a5f; line-height: 1.5; }
+
+/* ── v91: homepage field-evidence explorer ──
+   Six sourced cases, on the page instead of behind a link. All six panels are in
+   the HTML and readable with no JS; .fe-js (set by script.js) turns them into tabs. */
+/* min-width:0 is load-bearing: .section .wrap is a grid, and the tab row's
+   non-shrinking buttons would otherwise widen its auto column past the viewport. */
+.fe { min-width: 0; background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--deeper); box-shadow: 0 20px 44px rgba(15,26,45,.08); }
+.fe-top { background: var(--deeper); color: #f3efe7; padding: 22px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.fe-top h3 { font: 700 1.3rem/1.25 var(--display); color: #fff; }
+.fe-top p { font: 400 0.9rem/1.45 var(--sans); color: #c4beb2; margin-top: 4px; max-width: 52ch; }
+.fe-badge { font: 700 0.68rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 8px 13px; border: 1px solid var(--bronze); color: #e2c08a; flex: none; }
+
+/* All seven tabs stay visible at once: they share the row and wrap their own
+   labels rather than scrolling sideways out of sight. */
+.fe-tabs { display: flex; flex-wrap: wrap; background: #ebe8e1; border-bottom: 1px solid var(--rule); }
+/* Column layout pins every result to the same baseline even where the label
+   above it wraps to two lines. */
+.fe-tabs button { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 0; min-width: 0; padding: 12px 13px; border: 0; border-right: 1px solid var(--rule); border-bottom: 3px solid transparent; background: transparent; color: var(--ink-2); font: 700 0.7rem/1.28 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-align: left; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.fe-tabs button:last-child { border-right: 0; }
+/* The second line carries the result, not the category, so the strip reads as
+   seven outcomes at a glance and doubles as the payoff numbers. */
+.fe-tabs button small { display: block; font: 700 0.86rem/1.2 var(--display); letter-spacing: 0; text-transform: none; margin-top: auto; padding-top: 5px; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+/* Inactive tabs sit recessed; the selected one lifts into the panel below it.
+   A physical cue that they are pressable, without decorating the page. */
+.fe-tabs button { box-shadow: inset 0 3px 7px -4px rgba(15,26,45,.5); }
+.fe-tabs button:hover { background: #f3f1ea; color: var(--deeper); box-shadow: inset 0 1px 3px -2px rgba(15,26,45,.35); }
+.fe-tabs button:hover small { color: var(--accent); }
+.fe-tabs button[aria-selected="true"] { background: var(--paper); color: var(--deeper); border-bottom-color: var(--bronze); box-shadow: 0 -2px 9px -3px rgba(15,26,45,.22); }
+.fe-tabs button[aria-selected="true"] small { color: var(--accent); }
+
+.fe-case { padding: 30px 28px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr); gap: 34px; align-items: start; border-top: 1px solid var(--rule); }
+.fe-case:first-of-type { border-top: 0; }
+.fe-js .fe-case { border-top: 0; }
+.fe-js .fe-case[hidden] { display: none; }
+.fe-where { margin: 0 0 6px; font: 700 0.7rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.fe-case h4 { margin: 0 0 16px; font: 700 1.42rem/1.25 var(--display); color: var(--deeper); }
+.fe-blocks { display: grid; gap: 14px; }
+.fe-b { padding: 15px 19px; background: var(--stone); border-left: 3px solid var(--rule); }
+.fe-b h5 { margin: 0 0 6px; font: 700 0.7rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.fe-b p { font: 400 1.01rem/1.55 var(--serif); color: var(--ink); }
+.fe-b a { color: var(--accent); }
+.fe-b.no { background: #fdf6f5; border-left-color: #8f2f20; }
+.fe-b.no h5 { color: #8f2f20; }
+.fe-b.yes { background: #f3f9f5; border-left-color: #245a37; }
+.fe-b.yes h5 { color: #245a37; }
+
+.fe-stat { background: var(--deeper); color: #f3efe7; padding: 24px; border-top: 3px solid #e2c08a; display: grid; gap: 16px; align-content: start; }
+.fe-stat .eyebrow { font: 700 0.68rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #e2c08a; }
+.fe-stat .big { font: 700 clamp(1.6rem, 3vw, 2.3rem)/1.12 var(--display); color: #fff; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 13px; }
+.fe-stat .big span { display: block; font: 400 0.86rem/1.4 var(--sans); color: #c4beb2; margin-top: 7px; }
+.fe-stat dl { margin: 0; display: grid; gap: 12px; }
+.fe-stat dt { font: 700 1.04rem/1.25 var(--display); color: #e2c08a; }
+.fe-stat dd { margin: 2px 0 0; font: 400 0.82rem/1.4 var(--sans); color: #c4beb2; }
+.fe-stat .biz { font: italic 400 0.95rem/1.5 var(--display); color: #e8e2d6; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
+
+@media (max-width: 880px) {
+  .fe-case { grid-template-columns: 1fr; padding: 22px 18px; gap: 22px; }
+  .fe-top { padding: 18px 18px; }
+  /* Wrap two-per-row rather than scroll sideways: a tab a thumb has to
+     discover by swiping is a tab nobody reads. */
+  .fe-tabs { flex-wrap: wrap; overflow-x: visible; }
+  .fe-tabs button { flex: 1 1 50%; min-width: 0; border-bottom: 1px solid var(--rule); }
+  .fe-tabs button[aria-selected="true"] { border-bottom-color: var(--bronze); }
+}
+
+/* v92: client list collapsed behind a native disclosure — the eight-column wall
+   became one line of the names an executive actually recognises. */
+.client-lead { font-family: var(--serif); font-size: 1.06rem; line-height: 1.7; color: var(--ink); }
+.client-more { margin-top: 18px; }
+.client-more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+  font: 700 0.74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 5px;
+}
+.client-more > summary::-webkit-details-marker { display: none; }
+.client-more > summary::after {
+  content: ""; width: 7px; height: 7px; border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s;
+}
+.client-more[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.client-more > summary:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.client-more .client-cols { margin-top: 26px; }
+
+/* ══ v93: density — put the credentials back without the page length ══
+   Same facts as v90, rebuilt as compressed components. A card costs ~130px
+   per fact; a roster row costs ~55px and shows every entry at once. */
+
+/* Corner-office roster: all eight relationships in one view */
+.roster { list-style: none; margin: 30px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.roster li {
+  display: grid; grid-template-columns: 11rem 13rem minmax(0, 1fr); gap: 3px 20px;
+  padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+}
+.roster b { font: 700 1.06rem/1.3 var(--display); color: var(--deeper); }
+.roster i { font: 600 0.78rem/1.35 var(--sans); font-style: normal; letter-spacing: .04em; color: var(--accent); }
+.roster span { font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; color: var(--ink-2); }
+.roster li:hover { background: #fbf6ec; }
+@media (max-width: 900px) {
+  .roster li { grid-template-columns: 1fr; gap: 3px; padding: 13px 0; }
+  .roster b { font-size: 1rem; }
+}
+
+/* Journey rail: eight beats across one band, phase colour-coded */
+.rail { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.rail li { position: relative; display: grid; gap: 2px; align-content: start; padding: 18px 12px 16px 0; min-width: 0; }
+.rail li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--bronze); box-shadow: 0 0 0 3px var(--stone); }
+.rail .yr { font: 700 1.18rem/1 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+.rail b { font: 700 0.8rem/1.25 var(--sans); color: var(--ink); }
+.rail .d { font-family: var(--serif); font-size: 0.88rem; line-height: 1.45; color: var(--ink-2); }
+/* Phase colours double as the key below; they encode era, not decoration. */
+.rail li.ph-res::before { background: #5b6b7f; } .rail .ph-res .yr { color: #4a5a6e; }
+.rail li.ph-def::before { background: #2f4a6b; } .rail .ph-def .yr { color: #2f4a6b; }
+.rail li.ph-com::before { background: #8a6634; } .rail .ph-com .yr { color: #7a5a2c; }
+.rail li.ph-ip::before  { background: #245a37; } .rail .ph-ip  .yr { color: #245a37; }
+.rail li.ph-now::before { background: #0e1117; } .rail .ph-now .yr { color: #0e1117; }
+.rail-key { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.rail-key span { display: inline-flex; align-items: center; gap: 7px; font: 600 0.72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.rail-key span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.rail-key .ph-res::before { background: #5b6b7f; } .rail-key .ph-def::before { background: #2f4a6b; }
+.rail-key .ph-com::before { background: #8a6634; } .rail-key .ph-ip::before { background: #245a37; }
+.rail-key .ph-now::before { background: #0e1117; }
+@media (max-width: 1000px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail li:nth-child(n+5) { border-top: 1px solid var(--rule); margin-top: 10px; } }
+@media (max-width: 620px) { .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail li:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 10px; } }
+
+/* Four-across proof cards: twice the record in less height than two had */
+.proof-grid.quad { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.proof-grid.quad .pcard h3 { font-size: 1.08rem; line-height: 1.25; }
+.proof-grid.quad .pcard .pb { padding: 16px 17px 18px; gap: 7px; }
+.proof-grid.quad .pcard p:not(.src) { font-size: 0.94rem; line-height: 1.5; }
+.proof-grid.quad .pcard .media.big { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.proof-grid.quad .pcard .src { font-size: 0.64rem; }
+@media (max-width: 1000px) { .proof-grid.quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .proof-grid.quad { grid-template-columns: 1fr; } }
+
+/* Inline disclosure for the depth an executive can skip and a sceptic can open */
+details.deep { margin-top: 26px; }
+details.deep > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+  font: 700 0.74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 5px;
+}
+details.deep > summary::-webkit-details-marker { display: none; }
+details.deep > summary::after {
+  content: ""; width: 7px; height: 7px; border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s;
+}
+details.deep[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+details.deep > summary:hover { color: var(--ink); border-bottom-color: var(--ink); }
+details.deep .leak-grid { margin-top: 22px; }
+
+/* v93: tighten the two loosest grids on the home page only, so the restored
+   sixth practice and three quotes cost less than the three they join. */
+#advisory .practices { gap: 26px 32px; }
+#advisory .practice { padding-top: 15px; gap: 7px; }
+#advisory .practice p { font-size: 0.98rem; line-height: 1.5; }
+#advisory .practice h3 { font-size: 1.08rem; }
+#words .quotes { gap: 26px 34px; }
+#words .quote { gap: 9px; }
+#words .quote blockquote { font-size: 1.03rem; line-height: 1.52; }
+#words .quote blockquote::before { font-size: 2.3rem; margin-bottom: 6px; }
+/* Four-across: cards stretch to the tallest, so pin the link to the bottom
+   edge instead of letting it float mid-card. */
+.proof-grid.quad .pcard .pb { display: flex; flex-direction: column; }
+.proof-grid.quad .pcard .pb > * { margin-bottom: 7px; }
+.proof-grid.quad .pcard .go { margin-top: auto; margin-bottom: 0; padding-top: 8px; }
 </style>
 <div class="progress" aria-hidden="true"><i></i></div>
 <div class="draft"><div class="wrap"><span><b>Preview</b> Not yet public. Every fact is drawn from the master CV.</span></div></div>
@@ -1165,6 +1332,40 @@ h3 { letter-spacing: 0; }
       }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
       rels.forEach(function (el) { ro.observe(el); });
       setTimeout(function () { rels.forEach(function (el) { el.classList.add('rv-in'); }); }, 2600);
+    }
+  }
+
+  /* v91: field-evidence tabs. All six cases are in the HTML and readable without
+     JS; this turns them into a tablist only once we know JS is running. */
+  var fe = document.querySelector('.fe');
+  if (fe) {
+    var feTabs = Array.prototype.slice.call(fe.querySelectorAll('.fe-tabs [role="tab"]'));
+    var feCases = feTabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    if (feTabs.length && feCases.every(Boolean)) {
+      fe.classList.add('fe-js');
+      var feShow = function (i, focus) {
+        feTabs.forEach(function (t, k) {
+          var on = k === i;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+          feCases[k].hidden = !on;
+        });
+        if (focus) feTabs[i].focus();
+      };
+      feTabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { feShow(i, false); });
+        t.addEventListener('keydown', function (e) {
+          var k = e.key, n = null;
+          if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % feTabs.length;
+          else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + feTabs.length) % feTabs.length;
+          else if (k === 'Home') n = 0;
+          else if (k === 'End') n = feTabs.length - 1;
+          if (n !== null) { e.preventDefault(); feShow(n, true); }
+        });
+      });
+      /* Collapse to the first case only now that the tabs are wired up, so a
+         reader without JS still gets all six panels in full. */
+      feShow(0, false);
     }
   }
 })();

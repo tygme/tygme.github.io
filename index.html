@@ -944,6 +944,173 @@ h3 { letter-spacing: 0; }
 
 /* v85: trademark notice in the footer bar */
 .fbar .ftm { flex-basis: 100%; font-size: 0.72rem; color: #6f6a5f; line-height: 1.5; }
+
+/* ── v91: homepage field-evidence explorer ──
+   Six sourced cases, on the page instead of behind a link. All six panels are in
+   the HTML and readable with no JS; .fe-js (set by script.js) turns them into tabs. */
+/* min-width:0 is load-bearing: .section .wrap is a grid, and the tab row's
+   non-shrinking buttons would otherwise widen its auto column past the viewport. */
+.fe { min-width: 0; background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--deeper); box-shadow: 0 20px 44px rgba(15,26,45,.08); }
+.fe-top { background: var(--deeper); color: #f3efe7; padding: 22px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.fe-top h3 { font: 700 1.3rem/1.25 var(--display); color: #fff; }
+.fe-top p { font: 400 0.9rem/1.45 var(--sans); color: #c4beb2; margin-top: 4px; max-width: 52ch; }
+.fe-badge { font: 700 0.68rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 8px 13px; border: 1px solid var(--bronze); color: #e2c08a; flex: none; }
+
+/* All seven tabs stay visible at once: they share the row and wrap their own
+   labels rather than scrolling sideways out of sight. */
+.fe-tabs { display: flex; flex-wrap: wrap; background: #ebe8e1; border-bottom: 1px solid var(--rule); }
+/* Column layout pins every result to the same baseline even where the label
+   above it wraps to two lines. */
+.fe-tabs button { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 0; min-width: 0; padding: 12px 13px; border: 0; border-right: 1px solid var(--rule); border-bottom: 3px solid transparent; background: transparent; color: var(--ink-2); font: 700 0.7rem/1.28 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-align: left; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.fe-tabs button:last-child { border-right: 0; }
+/* The second line carries the result, not the category, so the strip reads as
+   seven outcomes at a glance and doubles as the payoff numbers. */
+.fe-tabs button small { display: block; font: 700 0.86rem/1.2 var(--display); letter-spacing: 0; text-transform: none; margin-top: auto; padding-top: 5px; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+/* Inactive tabs sit recessed; the selected one lifts into the panel below it.
+   A physical cue that they are pressable, without decorating the page. */
+.fe-tabs button { box-shadow: inset 0 3px 7px -4px rgba(15,26,45,.5); }
+.fe-tabs button:hover { background: #f3f1ea; color: var(--deeper); box-shadow: inset 0 1px 3px -2px rgba(15,26,45,.35); }
+.fe-tabs button:hover small { color: var(--accent); }
+.fe-tabs button[aria-selected="true"] { background: var(--paper); color: var(--deeper); border-bottom-color: var(--bronze); box-shadow: 0 -2px 9px -3px rgba(15,26,45,.22); }
+.fe-tabs button[aria-selected="true"] small { color: var(--accent); }
+
+.fe-case { padding: 30px 28px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr); gap: 34px; align-items: start; border-top: 1px solid var(--rule); }
+.fe-case:first-of-type { border-top: 0; }
+.fe-js .fe-case { border-top: 0; }
+.fe-js .fe-case[hidden] { display: none; }
+.fe-where { margin: 0 0 6px; font: 700 0.7rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.fe-case h4 { margin: 0 0 16px; font: 700 1.42rem/1.25 var(--display); color: var(--deeper); }
+.fe-blocks { display: grid; gap: 14px; }
+.fe-b { padding: 15px 19px; background: var(--stone); border-left: 3px solid var(--rule); }
+.fe-b h5 { margin: 0 0 6px; font: 700 0.7rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.fe-b p { font: 400 1.01rem/1.55 var(--serif); color: var(--ink); }
+.fe-b a { color: var(--accent); }
+.fe-b.no { background: #fdf6f5; border-left-color: #8f2f20; }
+.fe-b.no h5 { color: #8f2f20; }
+.fe-b.yes { background: #f3f9f5; border-left-color: #245a37; }
+.fe-b.yes h5 { color: #245a37; }
+
+.fe-stat { background: var(--deeper); color: #f3efe7; padding: 24px; border-top: 3px solid #e2c08a; display: grid; gap: 16px; align-content: start; }
+.fe-stat .eyebrow { font: 700 0.68rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #e2c08a; }
+.fe-stat .big { font: 700 clamp(1.6rem, 3vw, 2.3rem)/1.12 var(--display); color: #fff; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 13px; }
+.fe-stat .big span { display: block; font: 400 0.86rem/1.4 var(--sans); color: #c4beb2; margin-top: 7px; }
+.fe-stat dl { margin: 0; display: grid; gap: 12px; }
+.fe-stat dt { font: 700 1.04rem/1.25 var(--display); color: #e2c08a; }
+.fe-stat dd { margin: 2px 0 0; font: 400 0.82rem/1.4 var(--sans); color: #c4beb2; }
+.fe-stat .biz { font: italic 400 0.95rem/1.5 var(--display); color: #e8e2d6; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
+
+@media (max-width: 880px) {
+  .fe-case { grid-template-columns: 1fr; padding: 22px 18px; gap: 22px; }
+  .fe-top { padding: 18px 18px; }
+  /* Wrap two-per-row rather than scroll sideways: a tab a thumb has to
+     discover by swiping is a tab nobody reads. */
+  .fe-tabs { flex-wrap: wrap; overflow-x: visible; }
+  .fe-tabs button { flex: 1 1 50%; min-width: 0; border-bottom: 1px solid var(--rule); }
+  .fe-tabs button[aria-selected="true"] { border-bottom-color: var(--bronze); }
+}
+
+/* v92: client list collapsed behind a native disclosure — the eight-column wall
+   became one line of the names an executive actually recognises. */
+.client-lead { font-family: var(--serif); font-size: 1.06rem; line-height: 1.7; color: var(--ink); }
+.client-more { margin-top: 18px; }
+.client-more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+  font: 700 0.74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 5px;
+}
+.client-more > summary::-webkit-details-marker { display: none; }
+.client-more > summary::after {
+  content: ""; width: 7px; height: 7px; border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s;
+}
+.client-more[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.client-more > summary:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.client-more .client-cols { margin-top: 26px; }
+
+/* ══ v93: density — put the credentials back without the page length ══
+   Same facts as v90, rebuilt as compressed components. A card costs ~130px
+   per fact; a roster row costs ~55px and shows every entry at once. */
+
+/* Corner-office roster: all eight relationships in one view */
+.roster { list-style: none; margin: 30px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.roster li {
+  display: grid; grid-template-columns: 11rem 13rem minmax(0, 1fr); gap: 3px 20px;
+  padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+}
+.roster b { font: 700 1.06rem/1.3 var(--display); color: var(--deeper); }
+.roster i { font: 600 0.78rem/1.35 var(--sans); font-style: normal; letter-spacing: .04em; color: var(--accent); }
+.roster span { font-family: var(--serif); font-size: 0.95rem; line-height: 1.45; color: var(--ink-2); }
+.roster li:hover { background: #fbf6ec; }
+@media (max-width: 900px) {
+  .roster li { grid-template-columns: 1fr; gap: 3px; padding: 13px 0; }
+  .roster b { font-size: 1rem; }
+}
+
+/* Journey rail: eight beats across one band, phase colour-coded */
+.rail { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.rail li { position: relative; display: grid; gap: 2px; align-content: start; padding: 18px 12px 16px 0; min-width: 0; }
+.rail li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--bronze); box-shadow: 0 0 0 3px var(--stone); }
+.rail .yr { font: 700 1.18rem/1 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+.rail b { font: 700 0.8rem/1.25 var(--sans); color: var(--ink); }
+.rail .d { font-family: var(--serif); font-size: 0.88rem; line-height: 1.45; color: var(--ink-2); }
+/* Phase colours double as the key below; they encode era, not decoration. */
+.rail li.ph-res::before { background: #5b6b7f; } .rail .ph-res .yr { color: #4a5a6e; }
+.rail li.ph-def::before { background: #2f4a6b; } .rail .ph-def .yr { color: #2f4a6b; }
+.rail li.ph-com::before { background: #8a6634; } .rail .ph-com .yr { color: #7a5a2c; }
+.rail li.ph-ip::before  { background: #245a37; } .rail .ph-ip  .yr { color: #245a37; }
+.rail li.ph-now::before { background: #0e1117; } .rail .ph-now .yr { color: #0e1117; }
+.rail-key { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.rail-key span { display: inline-flex; align-items: center; gap: 7px; font: 600 0.72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.rail-key span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.rail-key .ph-res::before { background: #5b6b7f; } .rail-key .ph-def::before { background: #2f4a6b; }
+.rail-key .ph-com::before { background: #8a6634; } .rail-key .ph-ip::before { background: #245a37; }
+.rail-key .ph-now::before { background: #0e1117; }
+@media (max-width: 1000px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail li:nth-child(n+5) { border-top: 1px solid var(--rule); margin-top: 10px; } }
+@media (max-width: 620px) { .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail li:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 10px; } }
+
+/* Four-across proof cards: twice the record in less height than two had */
+.proof-grid.quad { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.proof-grid.quad .pcard h3 { font-size: 1.08rem; line-height: 1.25; }
+.proof-grid.quad .pcard .pb { padding: 16px 17px 18px; gap: 7px; }
+.proof-grid.quad .pcard p:not(.src) { font-size: 0.94rem; line-height: 1.5; }
+.proof-grid.quad .pcard .media.big { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.proof-grid.quad .pcard .src { font-size: 0.64rem; }
+@media (max-width: 1000px) { .proof-grid.quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .proof-grid.quad { grid-template-columns: 1fr; } }
+
+/* Inline disclosure for the depth an executive can skip and a sceptic can open */
+details.deep { margin-top: 26px; }
+details.deep > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+  font: 700 0.74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 5px;
+}
+details.deep > summary::-webkit-details-marker { display: none; }
+details.deep > summary::after {
+  content: ""; width: 7px; height: 7px; border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s;
+}
+details.deep[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+details.deep > summary:hover { color: var(--ink); border-bottom-color: var(--ink); }
+details.deep .leak-grid { margin-top: 22px; }
+
+/* v93: tighten the two loosest grids on the home page only, so the restored
+   sixth practice and three quotes cost less than the three they join. */
+#advisory .practices { gap: 26px 32px; }
+#advisory .practice { padding-top: 15px; gap: 7px; }
+#advisory .practice p { font-size: 0.98rem; line-height: 1.5; }
+#advisory .practice h3 { font-size: 1.08rem; }
+#words .quotes { gap: 26px 34px; }
+#words .quote { gap: 9px; }
+#words .quote blockquote { font-size: 1.03rem; line-height: 1.52; }
+#words .quote blockquote::before { font-size: 2.3rem; margin-bottom: 6px; }
+/* Four-across: cards stretch to the tallest, so pin the link to the bottom
+   edge instead of letting it float mid-card. */
+.proof-grid.quad .pcard .pb { display: flex; flex-direction: column; }
+.proof-grid.quad .pcard .pb > * { margin-bottom: 7px; }
+.proof-grid.quad .pcard .go { margin-top: auto; margin-bottom: 0; padding-top: 8px; }
 </style>
 <div class="progress" aria-hidden="true"><i></i></div>
 <div class="draft"><div class="wrap"><span><b>Preview</b> Not yet public. Every fact is drawn from the master CV.</span></div></div>
@@ -1040,24 +1207,194 @@ h3 { letter-spacing: 0; }
         <div class="vsx-row" role="row"><span class="q" role="rowheader">When the expert retires?</span><span class="them" role="cell"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7"/></svg><span class="t">The judgment walks out the door</span></span><span class="us" role="cell"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.8 5.6-6"/></svg><span class="t">The model stays with you</span></span></div>
         <p class="vsx-note">“Today’s AI” here means chatbots and language models, search over documents (RAG), fine-tuning, AI agents, and interview-based rule systems. Each learns from a record, and your best people’s judgment is what the record leaves out.</p>
       </div>
-      <div class="leak-grid">
-        <article><p class="need">Why it is not an easy task</p><h3>Watch an expert, and the expert performs for you</h3><p>This is the Hawthorne effect, named for productivity studies at Western Electric's Hawthorne Plant in the 1920s and early 1930s: people change their behavior when they know they are being watched. Those original experiments have since been heavily criticized, and researchers now prefer the term "research participation effects," but the practical warning stands. Observation changes behavior, and interviews fare no better, because asked how they work, experts describe the textbook.</p></article>
-        <article><p class="need">An old problem</p><h3>Plato saw it 2,400 years ago</h3><p>In the <i>Meno</i>, a student asks how anyone can search for something they do not already know. Socrates answers by drawing geometry out of an untaught boy with questions alone. The puzzle has never gone away. His way through: do not ask the expert to explain. Put real cases in front of the expert, let the expert judge them, and learn from the corrections. His dissertation compared what experts said with what they did.</p></article>
-      </div>
-      <div class="link-row"><a class="more-link" href="method.html#leak">See the full comparison and the evidence</a><a class="more-link" href="case-studies.html#hard-problems">Six problems today’s AI could not reach</a></div>
+      <details class="deep">
+        <summary>Why observation and interviews both fail</summary>
+        <div class="leak-grid">
+          <article><p class="need">Why it is not an easy task</p><h3>Watch an expert, and the expert performs for you</h3><p>This is the Hawthorne effect, named for productivity studies at Western Electric's Hawthorne Plant in the 1920s and early 1930s: people change their behavior when they know they are being watched. Those original experiments have since been heavily criticized, and researchers now prefer the term "research participation effects," but the practical warning stands. Observation changes behavior, and interviews fare no better, because asked how they work, experts describe the textbook.</p></article>
+          <article><p class="need">An old problem</p><h3>Plato saw it 2,400 years ago</h3><p>In the <i>Meno</i>, a student asks how anyone can search for something they do not already know. Socrates answers by drawing geometry out of an untaught boy with questions alone. The puzzle has never gone away. His way through: do not ask the expert to explain. Put real cases in front of the expert, let the expert judge them, and learn from the corrections. His dissertation compared what experts said with what they did.</p></article>
+        </div>
+      </details>
+      <div class="link-row"><a class="more-link" href="method.html#leak">See the full comparison and the evidence</a></div>
     </div>
   </section>
 
-
-  <section class="payoff dark" aria-labelledby="payoff-h">
+  <section class="section bg-paper" id="evidence" aria-labelledby="evidence-h">
     <div class="wrap">
-      <h2 id="payoff-h" class="payoff-h">The payoff, in plain numbers</h2>
-      <a href="record.html#b52"><strong>$516K</strong><span>Saved on one B-52 part before it was made, for a bomber the Air Force plans to fly until 2050</span></a>
-      <a href="record.html#airforce"><strong>2 weeks → 2 days</strong><span>To design casting patterns for aircraft, missile and spacecraft parts</span></a>
-      <a href="case-studies.html#case"><strong>14 hours → 34 min</strong><span>Two long-running database jobs, tuned with three experts’ models</span></a>
-      <a href="sprint.html#cost"><strong>5 years</strong><span>To grow one expert operator, at one utility. What does losing yours cost?</span></a>
+      <div class="section-head">
+        <p class="label">The evidence</p>
+        <h2 id="evidence-h">Seven problems today’s AI could not reach</h2>
+        <p>Each one turned on judgment that was never written down. Two of them we put to today’s chatbots directly, and recorded what they answered. Pick a case.</p>
+      </div>
+
+      <div class="fe">
+        <div class="fe-top">
+          <div>
+            <h3>Field evidence</h3>
+            <p>From his work for the U.S. Air Force, NASA and the Fortune 500, and from his 2001 dissertation, where the tool is called the ADPME.</p>
+          </div>
+          <span class="fe-badge">U.S. Patent 8,326,792</span>
+        </div>
+
+        <div class="fe-tabs" role="tablist" aria-label="Choose a case">
+          <button type="button" role="tab" id="fe-t-db" aria-controls="fe-c-db" aria-selected="true">Database tuners<small>8 hrs → 2m 16s</small></button>
+          <button type="button" role="tab" id="fe-t-nasa" aria-controls="fe-c-nasa" aria-selected="false">NASA structures<small>Ten examples</small></button>
+          <button type="button" role="tab" id="fe-t-form" aria-controls="fe-c-form" aria-selected="false">Formulation scientist<small>22% → 0.9%</small></button>
+          <button type="button" role="tab" id="fe-t-usaf" aria-controls="fe-c-usaf" aria-selected="false">Air Force artisans<small>2 weeks → 2 days</small></button>
+          <button type="button" role="tab" id="fe-t-exec" aria-controls="fe-c-exec" aria-selected="false">The executive<small>Could not explain it</small></button>
+          <button type="button" role="tab" id="fe-t-furn" aria-controls="fe-c-furn" aria-selected="false">Furnace engineer<small>“Never gave this info”</small></button>
+          <button type="button" role="tab" id="fe-t-med" aria-controls="fe-c-med" aria-selected="false">The internist<small>Medicine too</small></button>
+        </div>
+
+        <div class="fe-case" role="tabpanel" id="fe-c-db" aria-labelledby="fe-t-db" tabindex="0">
+          <div>
+            <p class="fe-where">A Fortune 50 consulting firm · dissertation, 2001</p>
+            <h4>Three award-winning database tuners</h4>
+            <div class="fe-blocks">
+              <div class="fe-b"><h5>The problem</h5><p>Asked how he tunes, one expert sat for two hours with a blank page, an hour doodling and another hour drawing a cause map. Tuning a production database is exponential: no amount of hardware solves it. The key is the human expert.</p></div>
+              <div class="fe-b no"><h5>Why today’s AI could not</h5><p>We asked Grok, DeepSeek and Gemini how to tune it. All three gave the textbook order, SQL first, and ranked the tuners’ winning moves last. One tuner believed in SQL first too, until her own model showed she rarely did it. <a href="case-studies.html#dbt-ai">See the test</a>.</p></div>
+              <div class="fe-b yes"><h5>What MindModeler did</h5><p>Each tuner’s knowledge was captured in under an hour. In production: 6 hours cut to 32 minutes; 8 hours to 2 minutes 16 seconds; a 31-minute process to under 3½ minutes; an interactive query from 90 seconds to 1.</p></div>
+            </div>
+          </div>
+          <aside class="fe-stat">
+            <span class="eyebrow">What it produced</span>
+            <p class="big">8 hrs → 2m 16s<span>The longest production batch job, run with the experts’ own models</span></p>
+            <dl>
+              <dt>Under an hour</dt><dd>To capture each tuner’s judgment</dd>
+              <dt>All 74</dt><dd>Database professionals shown the models said this one would help them; 70 said no existing tool could, and four were unsure</dd>
+            </dl>
+            <p class="biz">Two long batch jobs became coffee-break jobs: 14 hours of run time cut to about 34 minutes, roughly 13½ hours given back every time they run.</p>
+          </aside>
+        </div>
+
+        <div class="fe-case" role="tabpanel" id="fe-c-nasa" aria-labelledby="fe-t-nasa" tabindex="0">
+          <div>
+            <p class="fe-where">NASA Lewis Research Center · 1989</p>
+            <h4>The structures expert</h4>
+            <div class="fe-blocks">
+              <div class="fe-b"><h5>The problem</h5><p>“There are experts who can look at a mechanical structure or its design and pronounce whether it is an optimal design or not. How can we capture and replicate that expertise?” asked Laszlo Berke, Ph.D., chief scientist for structures. Supercomputers had run for weeks in search of optimal designs.</p></div>
+              <div class="fe-b no"><h5>Why today’s AI could not</h5><p>No document holds one expert’s sense of what is optimal, and ten examples are far too few for today’s models to learn from.</p></div>
+              <div class="fe-b yes"><h5>What MindModeler did</h5><p>A neural network learned one expert’s judgment from just ten ten-bar trusses: the surface that spans the space of optimal solutions. His answers checked out against analytical optimization, and the work extended to a hundred-bar box wing.</p></div>
+            </div>
+          </div>
+          <aside class="fe-stat">
+            <span class="eyebrow">What it produced</span>
+            <p class="big">Ten examples<span>Enough to reproduce one expert’s sense of an optimal design</span></p>
+            <dl>
+              <dt>Months → hours</dt><dd>Structural design time on a CRAY X-MP</dd>
+              <dt>SBIR Phase III</dt><dd>The NASA commercialization stage few awards ever reach, and a NASA SBIR success story</dd>
+            </dl>
+            <p class="biz">A career’s worth of design judgment, reproduced from ten examples, on problems where supercomputers had run for weeks.</p>
+          </aside>
+        </div>
+
+        <div class="fe-case" role="tabpanel" id="fe-c-form" aria-labelledby="fe-t-form" tabindex="0">
+          <div>
+            <p class="fe-where">A Fortune 500 corporation</p>
+            <h4>The retiring formulation scientist</h4>
+            <div class="fe-blocks">
+              <div class="fe-b"><h5>The problem</h5><p>A Ph.D. with more than 35 years of specialty formulations was leaving. Three person-years built a rule-based expert system that could not produce acceptable formulations. A purchased repository could not create new ones. His lab notebooks were digitized.</p></div>
+              <div class="fe-b no"><h5>Why today’s AI could not</h5><p>Digitizing the notebooks is exactly what today’s document search (RAG) does. It made them faster to search. It did not make a single new formulation.</p></div>
+              <div class="fe-b yes"><h5>What MindModeler did</h5><p>MindModeler mapped a formulation scientist’s judgment as a working model of causes and effects: the kind of knowledge the notebooks and the rules had missed.</p></div>
+            </div>
+          </div>
+          <aside class="fe-stat">
+            <span class="eyebrow">What it produced</span>
+            <p class="big">Three person-years<span>Spent on rules and digitized notebooks, with no acceptable formulations to show</span></p>
+            <dl>
+              <dt>22% → 0.9%</dt><dd>At Glidden, the same engine found an optimum outside the chemist’s expected range: an expensive monomer cut, under cost and process constraints, in about an hour</dd>
+            </dl>
+            <p class="biz">What three person-years of rule-writing could not keep: how the expert creates new formulations, kept before he walked out the door.</p>
+          </aside>
+        </div>
+
+        <div class="fe-case" role="tabpanel" id="fe-c-usaf" aria-labelledby="fe-t-usaf" tabindex="0">
+          <div>
+            <p class="fe-where">U.S. Air Force · Wright Laboratory</p>
+            <h4>The master artisans</h4>
+            <div class="fe-blocks">
+              <div class="fe-b"><h5>The problem</h5><p>Craftsmen with decades on the job. Programs in LISP and CLOS captured little more than the rules in books and manuals. Interviews, narratives and diaries said little about how they made their decisions. “Nothing has worked very well,” the dissertation records.</p></div>
+              <div class="fe-b no"><h5>Why today’s AI could not</h5><p>The skill was never written down. Rules, interviews and transcripts, the raw material of today’s AI, return only the manual.</p></div>
+              <div class="fe-b yes"><h5>What MindModeler did</h5><p>Memory-driven design that the Air Force published as a Success Story: casting-pattern design cut from two weeks to under two days. The artisans’ design judgment was mapped, from energy losses to rate of flow.</p></div>
+            </div>
+          </div>
+          <aside class="fe-stat">
+            <span class="eyebrow">What it produced</span>
+            <p class="big">2 weeks → 2 days<span>Pattern design for aircraft, missile and spacecraft parts, as Principal Investigator</span></p>
+            <dl>
+              <dt>$516,000</dt><dd>Saved on one B-52 part before it was made, in the same Wright Laboratory rapid-prototyping program</dd>
+              <dt>Success Story</dt><dd>Published by U.S. Air Force Wright Laboratory</dd>
+            </dl>
+            <p class="biz">Casting patterns in under two days instead of two weeks, for a bomber the Air Force plans to fly until 2050.</p>
+          </aside>
+        </div>
+
+        <div class="fe-case" role="tabpanel" id="fe-c-exec" aria-labelledby="fe-t-exec" tabindex="0">
+          <div>
+            <p class="fe-where">Fortune 100 and multinational executives</p>
+            <h4>The executive who could not explain</h4>
+            <div class="fe-blocks">
+              <div class="fe-b"><h5>The problem</h5><p>A senior executive reached a firm conclusion but could not show how: not with premises, not with cause maps, not with the help of like-minded colleagues. Another needed the best mix of presentation styles and content for each negotiation, under time limits.</p></div>
+              <div class="fe-b no"><h5>Why today’s AI could not</h5><p>A chatbot can give general negotiation advice. It cannot know how this executive weighs his own objectives.</p></div>
+              <div class="fe-b yes"><h5>What MindModeler did</h5><p>MindModeler built the executive’s own model of negotiation, from knowledge and understanding to action, feedback and response.</p></div>
+            </div>
+          </div>
+          <aside class="fe-stat">
+            <span class="eyebrow">What it produced</span>
+            <p class="big">His own model<span>Not general advice: how this executive weighs his own objectives</span></p>
+            <dl>
+              <dt>Premises, cause maps, colleagues</dt><dd>Three ways he tried to show his reasoning. None of them worked</dd>
+            </dl>
+            <p class="biz">Judgment that even its owner could not explain, turned into a model that others can consult and learn from.</p>
+          </aside>
+        </div>
+
+        <div class="fe-case" role="tabpanel" id="fe-c-furn" aria-labelledby="fe-t-furn" tabindex="0">
+          <div>
+            <p class="fe-where">A large mining company · 2002</p>
+            <h4>The retiring furnace engineer</h4>
+            <div class="fe-blocks">
+              <div class="fe-b"><h5>The problem</h5><p>More than 30 years balancing NO<sub>x</sub>, CO and SO₂ at a furnace that was “an art form to operate,” with the option to retire.</p></div>
+              <div class="fe-b no"><h5>Why today’s AI could not</h5><p>We asked Grok, DeepSeek and ChatGPT the same question. None found any of the model’s four findings in full, and all three said the opposite on two. <a href="demo.html#grok">See the test</a>.</p></div>
+              <div class="fe-b yes"><h5>What MindModeler did</h5><p>His model surfaced a relationship he had never put into words. His note: “Ah-ha: never gave this info.”</p></div>
+            </div>
+          </div>
+          <aside class="fe-stat">
+            <span class="eyebrow">What it produced</span>
+            <p class="big">Four findings<span>Surfaced from his own judgment, including one he had never put into words</span></p>
+            <dl>
+              <dt>Three chatbots, nothing found</dt><dd>None of the four findings in full; on two of them, all three said the opposite</dd>
+              <dt>About five years</dt><dd>To grow an expert operator, at one power utility</dd>
+            </dl>
+            <p class="biz">Emissions judgment that would otherwise have retired with the engineer.</p>
+          </aside>
+        </div>
+
+        <div class="fe-case" role="tabpanel" id="fe-c-med" aria-labelledby="fe-t-med" tabindex="0">
+          <div>
+            <p class="fe-where">Internal medicine · dissertation, 2001</p>
+            <h4>The internist</h4>
+            <div class="fe-blocks">
+              <div class="fe-b"><h5>The problem</h5><p>The method had been built and proved on engineers, artisans and tuners. A tool that only worked on industrial judgment would be a narrow one. Medicine is where the question gets hard: a senior clinician weighs a patient against decades of cases, and that weighting is not in the guidelines.</p></div>
+              <div class="fe-b no"><h5>Why today’s AI could not</h5><p>Guidelines and symptom checkers carry what medicine has written down. What separates a veteran diagnostician from a new one is learned from patients seen, and no document holds it.</p></div>
+              <div class="fe-b yes"><h5>What MindModeler did</h5><p>The same tool, unchanged, built a model of the internist’s clinical judgment, alongside the executive’s model of negotiation and the formulation scientist’s. One method, three very different kinds of expert.</p></div>
+            </div>
+          </div>
+          <aside class="fe-stat">
+            <span class="eyebrow">What it produced</span>
+            <p class="big">One method<span>The same tool that modelled a foundry artisan and a database tuner, applied to a physician’s judgment</span></p>
+            <dl>
+              <dt>Three kinds of expert</dt><dd>An executive, a formulation scientist and an internist, in the same study</dd>
+              <dt>A research demonstration</dt><dd>A model of clinical judgment for training and decision support, not a validated diagnostic system</dd>
+            </dl>
+            <p class="biz">Proof the method was not built for one trade. What it captured in a foundry it also captured in a clinic.</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="link-row"><a class="more-link" href="case-studies.html#hard-problems">Read all seven in full, with the chatbot transcripts</a><a class="more-link" href="demo.html">Try a working model of an expert</a></div>
     </div>
   </section>
+
 
   <section class="section bg-paper" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
@@ -1071,8 +1408,8 @@ h3 { letter-spacing: 0; }
         <div class="practice"><small>What if?</small><h3>What happens if I change this?</h3><p>Move the inputs and see where the outcomes land, including the interactions nobody wrote down.</p></div>
         <div class="practice"><small>How do I get there?</small><h3>What will get me this result?</h3><p>Name your targets and your limits, hard and soft, and say what wins when they conflict. The model searches the combinations of everything you control and ranks the ones that reach your goal.</p></div>
       </div>
-      <p class="whofor"><b>The first two exist to make the third possible.</b> Nobody can search for a goal without a model that maps what you control to what you get, and for most real processes that model has never existed. Classical optimizers need equations your process does not have. Language models have no model of your plant. Your best people know roughly where to look, but cannot search a space that size.</p>
       <p class="slogan-inline">Not a new idea here. AI WARE's own 1990s brochure called Business Advisor &ldquo;a complete forecasting and goal-seeking optimization system.&rdquo; At Glidden the same engine found an optimum outside the chemist's expected range: an expensive monomer cut from 22% to 0.9%, under cost and process constraints, in about an hour.</p>
+      <p class="whofor"><b>The first two exist to make the third possible.</b> Nobody can search for a goal without a model that maps what you control to what you get, and for most real processes that model has never existed. Classical optimizers need equations your process does not have. Language models have no model of your plant. Your best people know roughly where to look, but cannot search a space that size.</p>
     </div>
   </section>
 
@@ -1083,13 +1420,13 @@ h3 { letter-spacing: 0; }
         <h2 id="record-h">Systems that left the lab</h2>
         <p>Built, shipped and paid for, for the U.S. Air Force, NASA and the Fortune 500.</p>
       </div>
-      <div class="proof-grid">
+      <div class="proof-grid quad">
         <a class="pcard" href="record.html#airforce"><div class="media"><img src="img/rfts-four.webp" alt="Rapid Foundry Tooling System screens: a casting pattern built up step by step" width="1100" height="891"></div>
           <div class="pb"><p class="src">U.S. Air Force Wright Laboratory</p><h3>Two weeks to under two days</h3><p>Pattern design for aircraft, missile and spacecraft parts, up to 80% faster, as Principal Investigator. Published by the Air Force as a Success Story.</p><span class="go">Read the full story</span></div></a>
         <a class="pcard" href="record.html#nasa"><div class="media big">Months to hours<small>NASA Lewis (Glenn)</small></div>
-          <div class="pb"><p class="src">NASA · Senior Scientific Adviser to the Chief Scientist</p><h3>An AI that chose its own experiments</h3><p>Neural networks and genetic algorithms on a CRAY X-MP cut structural design time from months to hours. Later a NASA SBIR success story.</p><span class="go">Read the full story</span></div></a>
+          <div class="pb"><p class="src">NASA · Adviser to the Chief Scientist</p><h3>An AI that chose its own experiments</h3><p>Neural networks and genetic algorithms on a CRAY X-MP cut structural design time from months to hours. Later a NASA SBIR success story.</p><span class="go">Read the full story</span></div></a>
         <a class="pcard" href="record.html#ferro"><div class="media big">40 countries<small>over telephone wire</small></div>
-          <div class="pb"><p class="src">Ferro Corporation · Senior Scientist Level III</p><h3>Paint color matched worldwide</h3><p>Fuzzy logic and neural networks identified pigments from spectrophotometer readings sent over twisted-pair lines. A vice-president-equivalent rank in his twenties.</p><span class="go">Read the full story</span></div></a>
+          <div class="pb"><p class="src">Ferro · Senior Scientist Level III</p><h3>Paint color matched worldwide</h3><p>Fuzzy logic and neural networks identified pigments from spectrophotometer readings sent over twisted-pair lines. A vice-president-equivalent rank in his twenties.</p><span class="go">Read the full story</span></div></a>
         <a class="pcard" href="record.html#neugents"><div class="media"><img class="fit" src="img/ca-neugents-ad.webp" alt="Computer Associates advertisement for Neugents" width="900" height="700"></div>
           <div class="pb"><p class="src">AI WARE · Computer Associates</p><h3>500+ installations, then Neugents</h3><p>Products at 130+ named organizations. Computer Associates, which called itself “the world’s leading business software company,” acquired AI WARE and relaunched the technology worldwide as Neugents, IndustryWeek Technology of the Year, 1998.</p><span class="go">Read the full story</span></div></a>
       </div>
@@ -1104,16 +1441,37 @@ h3 { letter-spacing: 0; }
         <h2 id="executives-h">The call came from the corner office, not the IT department</h2>
         <p>These engagements were set by the people who run the organization, working directly with Dr. Goraya, not routed through a technical department.</p>
       </div>
-      <div class="practices exec-grid">
-        <div class="practice"><small>B.F. Goodrich</small><h3>John Lauer, CEO</h3><p>Commissioned the capture of tacit judgment behind landing-gear design and specialty-tire formulation, after seeing his presentation and prototypes.</p></div>
-        <div class="practice"><small>Computer Associates</small><h3>Charles Wang, Chairman &amp; CEO</h3><p>Negotiated and completed the acquisition of AI WARE. Years later, by Dr. Goraya's account, Wang turned to him personally, as a trusted friend, when the company ran into trouble.</p></div>
-        <div class="practice"><small>Cinergy</small><h3>Office of the CEO</h3><p>Presentation and negotiation directly with the chief executive on expert knowledge capture for plant operations.</p></div>
-        <div class="practice"><small>Boeing</small><h3>Board &amp; CEO</h3><p>Began as an enterprise information system for Boeing's senior executives, as the company moved to meet Airbus's growing global competitive pressure, and reached board-level meetings.</p></div>
-        <div class="practice"><small>Credit Suisse</small><h3>Senior executives</h3><p>Advised senior Credit Suisse executives, in the period when U.S. authorities were pressing Swiss banks to disclose American accountholders' records.</p></div>
-        <div class="practice"><small>Ernst &amp; Young</small><h3>Senior &amp; managing partners; Chief Knowledge Officer</h3><p>EY's Chief Knowledge Officer brought him directly to the senior executives of EY's own clients for knowledge-capture work.</p></div>
-        <div class="practice"><small>Enterprise</small><h3>Office of the President</h3><p>Modeled fleet strategy: when to sell cars kept new for renting, and how to negotiate new terms with the manufacturers.</p></div>
-        <div class="practice"><small>Tucker Ellis (formerly Arter &amp; Hadden)</small><h3>Robert C. Tucker &amp; Stephen C. Ellis</h3><p>The firm's own managing partners, not its technologists, personally brought him into clients' CEO offices for its most difficult cases.</p></div>
+      <ol class="roster">
+        <li><b>B.F. Goodrich</b><i>John Lauer, CEO</i><span>Commissioned the capture of tacit judgment behind landing-gear design and specialty-tire formulation, after seeing his presentation and prototypes.</span></li>
+        <li><b>Computer Associates</b><i>Charles Wang, Chairman &amp; CEO</i><span>Negotiated and completed the acquisition of AI WARE. Years later, by Dr. Goraya's account, Wang turned to him personally, as a trusted friend, when the company ran into trouble.</span></li>
+        <li><b>Boeing</b><i>Board &amp; CEO</i><span>Began as an enterprise information system for Boeing's senior executives, as the company moved to meet Airbus's growing global competitive pressure, and reached board-level meetings.</span></li>
+        <li><b>Ernst &amp; Young</b><i>Senior &amp; managing partners; Chief Knowledge Officer</i><span>EY's Chief Knowledge Officer brought him directly to the senior executives of EY's own clients for knowledge-capture work.</span></li>
+        <li><b>Credit Suisse</b><i>Senior executives</i><span>Advised senior Credit Suisse executives, in the period when U.S. authorities were pressing Swiss banks to disclose American accountholders' records.</span></li>
+        <li><b>Tucker Ellis</b><i>Robert C. Tucker &amp; Stephen C. Ellis</i><span>The firm's own managing partners, not its technologists, personally brought him into clients' CEO offices for its most difficult cases. Formerly Arter &amp; Hadden.</span></li>
+        <li><b>Cinergy</b><i>Office of the CEO</i><span>Presentation and negotiation directly with the chief executive on expert knowledge capture for plant operations.</span></li>
+        <li><b>Enterprise</b><i>Office of the President</i><span>Modeled fleet strategy: when to sell cars kept new for renting, and how to negotiate new terms with the manufacturers.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="journey" aria-labelledby="journey-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">The journey</p>
+        <h2 id="journey-h">Forty years, one thread: model how experts think, then let machines act on it</h2>
       </div>
+      <ol class="rail">
+        <li class="ph-res"><span class="yr">1985</span><b>Pishti Challenger</b><span class="d">An AI that bluffs.</span></li>
+        <li class="ph-res"><span class="yr">1987</span><b>Case Western Reserve</b><span class="d">AI and robotics research center.</span></li>
+        <li class="ph-def"><span class="yr">1990</span><b>NASA</b><span class="d">AI that picks its own experiments.</span></li>
+        <li class="ph-def"><span class="yr">1995</span><b>Air Force Success Story</b><span class="d">Patterns in under two days.</span></li>
+        <li class="ph-com"><span class="yr">1997</span><b>AI WARE acquired</b><span class="d">Relaunched as CA Neugents.</span></li>
+        <li class="ph-ip"><span class="yr">2001</span><b>Ph.D.</b><span class="d">The research becomes the patent.</span></li>
+        <li class="ph-ip"><span class="yr">2012</span><b>U.S. Patent 8,326,792</b><span class="d">Tacit judgment, in a model.</span></li>
+        <li class="ph-now"><span class="yr">Now</span><b>Tacit knowledge assistants</b><span class="d">Making AI agents dependable.</span></li>
+      </ol>
+      <p class="rail-key" aria-hidden="true"><span class="ph-res">Research</span><span class="ph-def">Defense &amp; space</span><span class="ph-com">Commercial</span><span class="ph-ip">Invention</span><span class="ph-now">Today</span></p>
+      <div class="link-row"><a class="more-link" href="story.html#journey">The full journey, and the story behind it</a><a class="more-link" href="story.html#archive">From the archive</a></div>
     </div>
   </section>
 
@@ -1133,25 +1491,6 @@ h3 { letter-spacing: 0; }
     </div>
   </section>
 
-  <section class="section bg-paper" id="journey" aria-labelledby="journey-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">The journey</p>
-        <h2 id="journey-h">Forty years, one thread: model how experts think, then let machines act on it</h2>
-      </div>
-      <ol class="strip">
-        <li><span class="yr">1985</span><b>Pishti Challenger</b><span>An AI that bluffs, finished two years early.</span></li>
-        <li><span class="yr">1987</span><b>Case Western Reserve</b><span>An AI and robotics research center; graduate AI courses.</span></li>
-        <li><span class="yr">1990</span><b>NASA</b><span>An AI that chooses its own experiments.</span></li>
-        <li><span class="yr">1995</span><b>Air Force Success Story</b><span>Pattern design in under two days.</span></li>
-        <li><span class="yr">1997</span><b>AI WARE acquired</b><span>Computer Associates relaunches it as Neugents.</span></li>
-        <li><span class="yr">2001</span><b>Ph.D.</b><span>The research becomes MindModeler's patent.</span></li>
-        <li><span class="yr">2012</span><b>U.S. Patent 8,326,792</b><span>An expert's tacit judgment, in a working model.</span></li>
-        <li><span class="yr">Now</span><b>Tacit knowledge assistants</b><span>Making today's AI agents dependable.</span></li>
-      </ol>
-      <a class="more-link" href="story.html#journey">The full journey, and the story behind it</a> &nbsp; <a class="more-link" href="story.html#archive">From the archive</a>
-    </div>
-  </section>
 
   <section class="section" id="advisory" aria-labelledby="advisory-h">
     <div class="wrap">
@@ -1213,6 +1552,9 @@ h3 { letter-spacing: 0; }
         <h2 id="clients-h">Organizations that deployed his earlier systems</h2>
         <p>A partial list of organizations that used systems he invented or led, with distributors in Japan, Korea, India, the United Kingdom, France, Italy, the Netherlands and Canada.</p>
       </div>
+      <p class="client-lead">Eli Lilly · Merck · Pfizer · 3M · Procter &amp; Gamble · Unilever · Dow Chemical · BASF · DuPont · Boeing · Ford Motor · Exxon · Goodyear · Sherwin-Williams · Xerox · NASA · U.S. Air Force · Harvard · Credit Suisse · Motorola · Nike</p>
+      <details class="client-more">
+        <summary>See the full list, by industry</summary>
       <div class="client-cols">
         <div><h3>Pharmaceutical &amp; medical</h3><p>Eli Lilly · Merck · Pfizer · Schering-Plough · Zeneca · Miles Laboratories · Bio-Rad</p></div>
         <div><h3>Chemicals</h3><p>3M · Procter &amp; Gamble · Unilever · S.C. Johnson · Mitsubishi Chemical · Hitachi Chemical · Asahi Chemical · W.R. Grace · Nalco · Clorox · Gillette</p></div>
@@ -1223,6 +1565,7 @@ h3 { letter-spacing: 0; }
         <div><h3>Government &amp; research</h3><p>NASA Lewis Research Center · U.S. Air Force Wright Laboratory · USDA · Harvard · Case Western Reserve</p></div>
         <div><h3>Finance, law &amp; services</h3><p>Credit Suisse · Tucker Ellis, LLP (formerly Arter &amp; Hadden, LLP) · Enterprise · Archer Daniels Midland · Kraft General Foods · Warner-Lambert</p></div>
       </div>
+      </details>
     </div>
   </section>
 
@@ -1354,6 +1697,40 @@ h3 { letter-spacing: 0; }
       }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
       rels.forEach(function (el) { ro.observe(el); });
       setTimeout(function () { rels.forEach(function (el) { el.classList.add('rv-in'); }); }, 2600);
+    }
+  }
+
+  /* v91: field-evidence tabs. All six cases are in the HTML and readable without
+     JS; this turns them into a tablist only once we know JS is running. */
+  var fe = document.querySelector('.fe');
+  if (fe) {
+    var feTabs = Array.prototype.slice.call(fe.querySelectorAll('.fe-tabs [role="tab"]'));
+    var feCases = feTabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    if (feTabs.length && feCases.every(Boolean)) {
+      fe.classList.add('fe-js');
+      var feShow = function (i, focus) {
+        feTabs.forEach(function (t, k) {
+          var on = k === i;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+          feCases[k].hidden = !on;
+        });
+        if (focus) feTabs[i].focus();
+      };
+      feTabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { feShow(i, false); });
+        t.addEventListener('keydown', function (e) {
+          var k = e.key, n = null;
+          if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % feTabs.length;
+          else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + feTabs.length) % feTabs.length;
+          else if (k === 'Home') n = 0;
+          else if (k === 'End') n = feTabs.length - 1;
+          if (n !== null) { e.preventDefault(); feShow(n, true); }
+        });
+      });
+      /* Collapse to the first case only now that the tabs are wired up, so a
+         reader without JS still gets all six panels in full. */
+      feShow(0, false);
     }
   }
 })();
