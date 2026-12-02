@@ -102,6 +102,22 @@ footer { background:var(--navy); color:#c4beb2; font:500 .85rem/1.5 var(--sans);
 </ol>
 <p>The usual remedies fail for the same reason. A Fortune 500 company spent three man-years building a rule-based expert system for a retiring formulation scientist; it “failed to generate acceptable custom formulations.” It then digitized his laboratory notebooks, which did “little more than to provide faster search capability.” That is exactly what document retrieval for AI does today: it finds what was written, never what was not.</p>
 <p>The cost lands when experts retire. Their judgment walks out the door, and the AI the organization deploys knows nothing of it.</p>
+<h2 id="why-analytics-and-hybrids-miss-it-too">Why analytics, BI and hybrid systems miss it too</h2>
+<p>It would be convenient if this were only an AI problem, because then it would be new. It is not. Most organizations met this wall long before the first language model, and paid for it then as well: data warehouses, dashboards, statistical models, and hybrid stacks that bolted a rule engine onto one or the other. Those tools answer what happened. They do not reach judgment that was never recorded, and the reasons are structural rather than a matter of better tooling.</p>
+<ol type="1">
+<li><strong>Statistics require a design of experiments.</strong> A controlled set of runs at chosen points in the problem space. Real-life dynamic situations do not permit one, and where the design is violated the confidence in the analysis cannot be held.</li>
+<li><strong>Statistics assume relationships are linear.</strong> The real world is highly non-linear. More complex relationships can be modelled, at the cost of accuracy.</li>
+<li><strong>Statistical solutions are static.</strong> Change a variable, add one or remove one, and the entire calculation must be recomputed. That makes them inappropriate for environments that move.</li>
+<li><strong>Qualitative coding fails in its own way.</strong> Coding real-life narrative is constrained by coder skill, compressed time, and the candour available to the interviewer. Under pressure it degrades quietly.</li>
+</ol>
+<p>What follows in practice is a slide that anyone who has run an analysis will recognise:</p>
+<blockquote>
+<p>In both quantitative and qualitative domains, in order to make sense or build theory out of the data, [analysis] becomes a series of successive relaxations where the investigator begins to relax the requirements of statistical and qualitative data analysis. Sometimes it reaches a point where a tool is exercised because it gets some results.</p>
+<p class="attrib">Tanvir Y. Goraya, advisory note on research method, 25 March 2005</p>
+</blockquote>
+<h3>Why a hybrid does not rescue it</h3>
+<p>The obvious answer in the 1990s and 2000s was to combine methods: a rule base over a database, a neural network beside a BI layer, statistics feeding an expert system. Narrow tasks did improve. The core gap did not close, because both halves of such a pairing read the same surface. Rules come from what someone could state. Records come from what someone wrote down. Neither contains the judgment in question, so joining them yields a faster way to reach the same incomplete answer.</p>
+<p>Underneath all of it sits a distinction that predates every tool here. An expert's <em>espoused theory</em> is the account they give of their own practice: the rules they state and sincerely believe they follow. Their <em>theory-in-use</em> is what actually governs the decision when the stakes rise and the clock runs. Chris Argyris and Donald Sch&ouml;n drew the distinction; Peter Senge carried it into management. Mostly a practitioner cannot articulate the second, and when they do articulate something, it is often the first. Any method that depends on asking captures the account and misses the practice. That is why MindModeler does not ask. It puts real cases in front of the expert and learns from how they judge them.</p>
 <h2 id="two-pictures-of-the-problem">Two pictures of the problem</h2>
 <p>The idea sounds abstract until you see it in a kitchen and in a bank. Both stories below are illustrations, not case studies, and name no real person or company.</p>
 <div class="story">
@@ -214,8 +230,14 @@ footer { background:var(--navy); color:#c4beb2; font:500 .85rem/1.5 var(--sans);
 <td>Industry and medicine</td>
 <td>Models of negotiation, formulation and clinical judgment</td>
 </tr>
+<tr class="odd">
+<td>Senior defense and policy figure</td>
+<td>Multi-nation policy research</td>
+<td>Advisory: three streams at once, across seven countries</td>
+</tr>
 </tbody>
 </table></div>
+<p><strong>Beyond the plant floor.</strong> The method was also brought to bear where the data is guarded and the stakes are national. One of the most senior figures in U.S. defense set out to weigh how the interests and values of stakeholders and regimes across seven countries met their actual goals. The people across the table were heads of government, senior diplomats and military chiefs; time was short, and language, culture and diplomatic care all shaped what could be said openly; reporting standards, technical baselines and currencies differed country to country, and the study window was too brief for longitudinal tracking. The three problems arrived together, which is the point: judgment behind guarded answers, sparse and conflicting numbers drawn from unlike accounting practices, and interview text that formal coding could not reach. The work was normalizing otherwise incomparable measures so interests, values and concerns could be weighed against goal attainment. Described here as advisory guidance given, not as a delivered system.</p>
 <p><strong>Proved, not assumed.</strong> The episodic model learns the parity (XOR) problem that Minsky and Papert used to show a single-layer perceptron’s limits. Its predictions matched the semantic model’s statistics almost exactly (mean −4.08 against −4.07), so it adds no spurious complexity.</p>
 <p><strong>Protected.</strong> U.S. Patent 8,326,792, “Adaptive Dynamic Personal Modeling System and Method,” provisional filed April 30, 2001, granted December 4, 2012. The companion Theory Garden application, U.S. 2008/0184154 with Richard J. Boland, Jr., turns a drawn cause map into a simulation with no equations.</p>
 <h2 id="how-it-fits-with-todays-ai-agents">How it fits with today’s AI agents</h2>

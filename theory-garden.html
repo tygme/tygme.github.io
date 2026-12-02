@@ -1111,6 +1111,160 @@ details.deep .leak-grid { margin-top: 22px; }
 .proof-grid.quad .pcard .pb { display: flex; flex-direction: column; }
 .proof-grid.quad .pcard .pb > * { margin-bottom: 7px; }
 .proof-grid.quad .pcard .go { margin-top: auto; margin-bottom: 0; padding-top: 8px; }
+
+/* ── v94: the older bill — analytics, BI and hybrid stacks fail too ── */
+.twice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
+.twice article { padding: 22px 24px; background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--bronze); display: grid; gap: 10px; align-content: start; min-width: 0; }
+.twice .need { margin: 0; font: 700 0.72rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.twice h3 { font: 700 1.18rem/1.3 var(--display); color: var(--deeper); }
+.twice p { font-family: var(--serif); font-size: 1.03rem; line-height: 1.6; color: var(--ink-2); }
+.twice ul { margin: 2px 0 0; padding-left: 1.1em; display: grid; gap: 9px; font-family: var(--serif); font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+.twice ul b { color: var(--ink); }
+@media (max-width: 820px) { .twice { grid-template-columns: 1fr; } }
+
+/* The 2005 line, set as a pull quote: his own words, and the sharpest of them */
+.relax { margin: 26px 0 0; padding: 22px 26px; background: var(--deeper); color: #f3efe7; border-left: 4px solid #e2c08a; }
+.relax blockquote { margin: 0; font: italic 400 clamp(1.05rem, 1.9vw, 1.22rem)/1.55 var(--display); color: #f3efe7; }
+.relax figcaption { margin-top: 12px; font: 600 0.74rem/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #c4beb2; }
+@media (max-width: 620px) { .relax { padding: 18px 18px; } }
+
+/* ══ v95: interactive diagnostic + sourced demographics ══ */
+
+/* ── Diagnostic: divergence evidence beside the exposure calculator ── */
+.dx-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px; margin-top: 30px; align-items: start; }
+@media (max-width: 960px) { .dx-grid { grid-template-columns: 1fr; } }
+.dx-card, .dx-calc { background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--bronze); padding: 24px 26px; min-width: 0; }
+.dx-card h3, .dx-calc h3 { font: 700 1.2rem/1.3 var(--display); color: var(--deeper); }
+.dx-sub, .dx-calcsub { font-family: var(--serif); font-size: 1rem; line-height: 1.55; color: var(--ink-2); margin-top: 8px; }
+
+.dvg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+@media (max-width: 620px) { .dvg { grid-template-columns: 1fr; } }
+.dvg-head { font: 700 0.7rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid currentColor; }
+.dvg-head.no { color: #8f2f20; } .dvg-head.yes { color: #245a37; }
+.dvg-list { margin: 12px 0 0; padding-left: 1.3em; display: grid; gap: 10px; }
+.dvg-list li { font-family: var(--serif); font-size: 0.97rem; line-height: 1.45; color: var(--ink-2); }
+.dvg-list b { display: block; font: 600 0.97rem/1.35 var(--sans); color: var(--ink); }
+.dvg-list span { display: block; font-size: 0.88rem; color: var(--ink-3); margin-top: 2px; }
+.dvg-foot { margin-top: 20px; padding: 14px 16px; background: #f3f9f5; border-left: 3px solid #245a37; font-family: var(--serif); font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.dvg-note { margin-top: 12px; font-family: var(--serif); font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); font-style: italic; }
+
+/* Calculator — navy panel, arithmetic shown in full */
+.dx-calc { background: var(--deeper); border-color: var(--deeper); border-top-color: #e2c08a; color: #f3efe7; }
+.dx-calc h3 { color: #fff; }
+.dx-eyebrow { font: 700 0.7rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #e2c08a; margin-bottom: 6px; }
+.dx-calcsub { color: #c4beb2; }
+.dx-rows { display: grid; gap: 18px; margin-top: 22px; }
+.dx-row { display: block; }
+.dx-lab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 500 0.88rem/1.35 var(--sans); color: #c4beb2; }
+.dx-lab b { font: 700 1.05rem/1 var(--display); color: #e2c08a; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.dx-row input[type="range"] { width: 100%; margin-top: 9px; accent-color: #e2c08a; cursor: pointer; }
+.dx-hint { display: block; margin-top: 5px; font: 400 0.78rem/1.4 var(--sans); color: #8f8a80; }
+.dx-out { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); }
+.dx-work { font: 400 0.88rem/1.4 var(--sans); color: #c4beb2; font-variant-numeric: lining-nums tabular-nums; }
+.dx-big { font: 700 clamp(2rem, 5vw, 2.9rem)/1.05 var(--display); color: #fff; margin-top: 6px; font-variant-numeric: lining-nums tabular-nums; }
+.dx-cap { font: 400 0.9rem/1.45 var(--sans); color: #c4beb2; margin-top: 4px; }
+.dx-honest { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.16); font: italic 400 0.9rem/1.5 var(--display); color: #a9a399; }
+
+/* ── Demographics ── */
+.dg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 30px; align-items: start; }
+@media (max-width: 960px) { .dg-grid { grid-template-columns: 1fr; } }
+.dg-card { margin: 0; background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--bronze); padding: 24px 26px; min-width: 0; }
+.dg-card figcaption h3 { font: 700 1.14rem/1.3 var(--display); color: var(--deeper); }
+.dg-card figcaption p { font-family: var(--serif); font-size: 0.97rem; line-height: 1.55; color: var(--ink-2); margin-top: 7px; }
+.dg-src { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font: 400 0.78rem/1.5 var(--sans); color: var(--ink-3); }
+
+/* Then-and-now trend bars */
+.dg-trend { display: grid; gap: 16px; margin-top: 20px; }
+.dg-tname { display: block; font: 600 0.8rem/1.3 var(--sans); letter-spacing: .04em; color: var(--ink); margin-bottom: 6px; }
+.dg-ttrack { display: grid; gap: 4px; }
+/* Value label sits OUTSIDE the bar, so a 10% bar is still readable. */
+.dg-tline { display: flex; align-items: center; gap: 9px; }
+.dg-tline i { display: block; height: 20px; flex: none; }
+.dg-tline i.then { background: #ded9cf; }
+.dg-tline i.now { background: var(--deeper); }
+.dg-tline i.lo { background: #8a8378; }
+.dg-tline b { font: 700 0.95rem/1 var(--display); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.dg-tline small { font: 500 0.68rem/1 var(--sans); letter-spacing: .08em; color: var(--ink-3); }
+
+/* Share-of-workforce bars */
+.dg-bars { display: grid; gap: 9px; margin-top: 20px; }
+.dg-bar { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 3rem; gap: 11px; align-items: center; }
+.dg-barname { font: 500 0.82rem/1.3 var(--sans); color: var(--ink-2); }
+.dg-bartrack { display: block; height: 17px; background: #ebe8e1; }
+.dg-bartrack i { display: block; height: 100%; background: var(--bronze); }
+.dg-bar b { font: 700 0.92rem/1 var(--display); color: var(--accent); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.dg-bar.ref .dg-bartrack i { background: repeating-linear-gradient(45deg, #8a8378, #8a8378 4px, #ded9cf 4px, #ded9cf 8px); }
+.dg-bar.ref .dg-barname, .dg-bar.ref b { color: var(--ink-3); font-style: italic; }
+@media (max-width: 560px) { .dg-bar { grid-template-columns: 1fr; gap: 3px; } .dg-bar b { text-align: left; } }
+
+/* The figure we decline to invent */
+.dg-note { margin-top: 26px; padding: 22px 26px; background: var(--stone); border-left: 4px solid var(--bronze); }
+.dg-note h3 { font: 700 1.1rem/1.3 var(--display); color: var(--deeper); margin-bottom: 10px; }
+.dg-note p { font-family: var(--serif); font-size: 1.01rem; line-height: 1.6; color: var(--ink-2); }
+.dg-note p + p { margin-top: 10px; }
+
+/* ══ v96: switchable demographics charts ══ */
+.dg-charts { display: grid; gap: 26px; margin-top: 30px; }
+.dg-wide { margin: 0; }
+.dg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.dg-head > div { min-width: 0; flex: 1 1 22rem; }
+.dg-pick { display: inline-flex; align-items: center; gap: 9px; flex: none; }
+.dg-pick > span { font: 700 0.68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.dg-pick select {
+  font: 600 0.88rem/1.2 var(--sans); color: var(--deeper); background: var(--paper);
+  border: 1px solid var(--rule); border-bottom: 2px solid var(--bronze);
+  padding: 8px 11px; cursor: pointer; max-width: 15rem;
+}
+.dg-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Line chart */
+.dg-lines { margin-top: 20px; }
+.dg-lines svg { width: 100%; height: auto; display: block; overflow: visible; }
+.dg-lines .gl line { stroke: var(--rule); stroke-width: 1; }
+.dg-lines .gl line.ax { stroke: var(--ink-2); stroke-width: 1.5; }
+.dg-lines .gl text { font: 500 9px var(--sans); fill: var(--ink-3); text-anchor: end; }
+.dg-lines .xl text { font: 600 10px var(--sans); fill: var(--ink-2); text-anchor: middle; letter-spacing: .04em; }
+.dg-lines polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.dg-lines .l55 { stroke: #152238; } .dg-lines .l65 { stroke: #8a6634; } .dg-lines .l75 { stroke: #245a37; }
+.dg-lines .l55p circle { fill: #152238; } .dg-lines .l65p circle { fill: #8a6634; } .dg-lines .l75p circle { fill: #245a37; }
+.dg-lines .endv text { font: 700 11px var(--display); }
+.dg-lines .e55 { fill: #152238; } .dg-lines .e65 { fill: #8a6634; } .dg-lines .e75 { fill: #245a37; }
+.dg-lines .proj { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.dg-lines .projl { font: 600 9px var(--sans); fill: var(--ink-3); letter-spacing: .06em; }
+.dg-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
+.dg-key span { display: inline-flex; align-items: center; gap: 7px; font: 600 0.74rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.dg-key span::before { content: ""; width: 14px; height: 3px; }
+.dg-key .k55::before { background: #152238; } .dg-key .k65::before { background: #8a6634; } .dg-key .k75::before { background: #245a37; }
+.dg-barname small { font: 400 0.74rem/1.3 var(--sans); color: var(--ink-3); font-style: italic; }
+
+/* ══ v97: the three-beat spine — the sell line, stated once, up front ══
+   Restraint is the brief: large bronze numerals, a hairline between beats,
+   generous space. For this reader a commanding number beats ornament. */
+.spine { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.spine > li { position: relative; padding: 26px 30px 26px 0; border-right: 1px solid var(--rule); display: grid; gap: 11px; align-content: start; min-width: 0; }
+.spine > li:last-child { border-right: 0; }
+.spine > li + li { padding-left: 30px; }
+.sp-n { font: 700 2.5rem/1 var(--display); color: var(--rule); font-variant-numeric: lining-nums; letter-spacing: .02em; }
+.spine h3 { font: 700 1.24rem/1.28 var(--display); color: var(--deeper); text-wrap: balance; }
+.spine p { font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; color: var(--ink-2); }
+.spine p b { color: var(--ink); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+.sp-link { margin-top: 2px; }
+.sp-link a { font: 700 0.74rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+.sp-link a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+/* The third beat is the one with a clock on it; it carries the accent. */
+.spine > li.sp-now { background: linear-gradient(180deg, rgba(226,192,138,.16), rgba(226,192,138,0) 70%); }
+.spine > li.sp-now { border-top: 3px solid var(--bronze); margin-top: -2px; padding-top: 25px; }
+.spine > li.sp-now .sp-n { color: var(--bronze); }
+.spine-close { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); font: italic 400 clamp(1.05rem, 1.9vw, 1.22rem)/1.6 var(--display); color: var(--ink); }
+/* Rule spans the column; the sentence keeps a readable measure. */
+.spine-close > span { display: block; max-width: 62ch; }
+@media (max-width: 900px) {
+  .spine { grid-template-columns: 1fr; border-top-width: 2px; }
+  .spine > li, .spine > li + li { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--rule); padding-left: 0; }
+  .spine > li:last-child { border-bottom: 0; }
+  .spine > li.sp-now { margin-top: 0; padding-top: 22px; }
+  .sp-n { font-size: 2rem; }
+}
 </style>
 <div class="progress" aria-hidden="true"><i></i></div>
 <div class="draft"><div class="wrap"><span><b>Preview</b> Not yet public. Every fact is drawn from the master CV.</span></div></div>
@@ -1367,6 +1521,106 @@ details.deep .leak-grid { margin-top: 22px; }
          reader without JS still gets all six panels in full. */
       feShow(0, false);
     }
+  }
+
+  /* v95: exposure calculator. Plain multiplication of the visitor's own three
+     figures, with the working printed above the total. No hidden weighting,
+     nothing hardcoded: every number on screen moves when a slider moves. */
+  var cEx = document.getElementById('i-ex'),
+      cYr = document.getElementById('i-yr'),
+      cIm = document.getElementById('i-im');
+  if (cEx && cYr && cIm) {
+    var vEx = document.getElementById('v-ex'),
+        vYr = document.getElementById('v-yr'),
+        vIm = document.getElementById('v-im'),
+        oWk = document.getElementById('calc-work'),
+        oTot = document.getElementById('calc-total');
+    var money = function (n) {
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2).replace(/0$/, '').replace(/\.$/, '') + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2).replace(/0$/, '').replace(/\.$/, '') + 'M';
+      if (n >= 1e3) return '$' + Math.round(n / 1e3) + 'K';
+      return '$' + Math.round(n);
+    };
+    var calc = function () {
+      var e = parseInt(cEx.value, 10),
+          y = parseFloat(cYr.value),
+          m = parseInt(cIm.value, 10);
+      vEx.textContent = e;
+      vYr.textContent = y.toFixed(1);
+      vIm.textContent = '$' + m.toLocaleString('en-US');
+      oWk.textContent = e + (e === 1 ? ' expert' : ' experts') + ' × ' +
+                        y.toFixed(1) + ' years × $' + m.toLocaleString('en-US');
+      oTot.textContent = money(e * y * m);
+    };
+    [cEx, cYr, cIm].forEach(function (el) {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    calc();
+  }
+
+  /* v96: demographics chart 1 — switchable dataset, bars drawn from data.
+     Every figure here is published; the only arithmetic is noted in the source
+     line under each view. */
+  var c1Pick = document.getElementById('c1-pick');
+  if (c1Pick) {
+    var DATA = {
+      industry: {
+        title: 'Where the oldest workforces are',
+        sub: 'Share of employed persons aged 55 and over, 2024 annual averages. The all-industry figure is 23.4%, marked.',
+        max: 50,
+        src: 'U.S. Bureau of Labor Statistics, Current Population Survey, Table 18b, employed persons by detailed industry and age, 2024 annual averages. Median age in machinery manufacturing is 45.1 years against 42.2 across all industries.',
+        rows: [
+          ['Machinery manufacturing', 28.4], ['Primary &amp; fabricated metals', 26.8],
+          ['Transportation &amp; warehousing', 24.8], ['Utilities', 24.1],
+          ['Chemicals manufacturing', 24.1], ['Electric power generation', 23.2],
+          ['Petroleum &amp; coal products', 23.2], ['Mining, quarrying, oil &amp; gas', 20.7],
+          ['All industries', 23.4, 'ref']
+        ]
+      },
+      medicine: {
+        title: 'Medicine is older than any industry on the list',
+        sub: 'Share of active physicians aged 55 and over, 2023. Compare the all-industry mark of 23.4%: internal medicine is double it.',
+        max: 50,
+        src: 'Health Resources and Services Administration, State of the Primary Care Workforce, 2025, Table 2, from American Medical Association data for 2023; active MDs and DOs, excluding residents and those of unknown age. HRSA publishes the 55–64 and 65-plus bands separately; the totals shown here are the sum of those two bands. HRSA states that 35% or more of primary care physicians are aged 55 and over.',
+        rows: [
+          ['Internal medicine', 46.2], ['Family medicine', 45.0],
+          ['Pediatrics', 40.0], ['Geriatrics', 36.6],
+          ['All industries, for scale', 23.4, 'ref']
+        ]
+      },
+      firms: {
+        title: 'Utilities went from a third to four fifths',
+        sub: 'Share of sector employment at firms where at least a quarter of workers are 55 or older. Read it carefully: this counts employment at age-heavy firms, not the share of workers who are older.',
+        max: 100,
+        src: 'U.S. Census Bureau, Business Dynamics Statistics of Human Capital, experimental tables, which match worker tax records to firm tax records. 2022 figures; utilities stood at 35% in 2006 and manufacturing and wholesale at 14% in 2000. Published December 2025.',
+        rows: [
+          ['Utilities', 80, '', '35% in 2006'],
+          ['Manufacturing &amp; wholesale', 41, '', '14% in 2000', '40%+'],
+          ['Retail trade', 14], ['Accommodation &amp; food', 10]
+        ]
+      }
+    };
+    var c1 = {
+      bars: document.getElementById('c1-bars'), title: document.getElementById('c1-title'),
+      sub: document.getElementById('c1-sub'), src: document.getElementById('c1-src')
+    };
+    var draw = function (key) {
+      var d = DATA[key]; if (!d) return;
+      c1.title.innerHTML = d.title; c1.sub.innerHTML = d.sub; c1.src.innerHTML = d.src;
+      c1.bars.innerHTML = d.rows.map(function (r) {
+        var name = r[0], val = r[1], cls = r[2] || '', then = r[3] || '', label = r[4] || (val + '%');
+        var w = Math.max(1.5, (val / d.max) * 100);
+        return '<div class="dg-bar ' + cls + '">' +
+                 '<span class="dg-barname">' + name + (then ? ' <small>was ' + then + '</small>' : '') + '</span>' +
+                 '<span class="dg-bartrack"><i style="width:' + w.toFixed(1) + '%"></i></span>' +
+                 '<b>' + label + '</b></div>';
+      }).join('');
+      c1.bars.setAttribute('aria-label',
+        d.title + '. ' + d.rows.map(function (r) { return r[0].replace(/&amp;/g, 'and') + ' ' + r[1] + ' percent'; }).join(', ') + '.');
+    };
+    c1Pick.addEventListener('change', function () { draw(this.value); });
+    draw(c1Pick.value);
   }
 })();
 </script>
